@@ -75,8 +75,50 @@ namespace ListaEnlazada
             _cantidad++;
         }
 
+        
+
+        //Método llenar 
+
+        public void Llenar(int cantidad, int minimo, int maximo)
+        {
+            Random oRandom = new Random();
+            for (int i =0; i < cantidad; i++)
+            {
+                Agregar(oRandom.Next(minimo, maximo));
+            }
+        }
+
+        // Método Limpiar
+
+        public void Limpiar()
+        {
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+        }
+
+        // Método cambiar por posición
+        public void Cambiar(int numero, int posicion)
+        {
+            if (EstaVacia)
+            {
+                throw new Exception("La lista esta vacía");
+            }
+            if (posicion < 0 || posicion >= _cantidad)
+            {
+                throw new Exception("La posición no es valida");
+            }
+            Nodo actual = _inicio;
+            for(int i=0; i < posicion; i++)
+            {
+                actual= actual.Siguiente;
+            }
+            actual.Dato = numero;
+        }
+
+
         //Método eliminar 
-        public void Eliminar (int posicion)
+        public void Eliminar(int posicion)
         {
             if (EstaVacia)
             {
@@ -98,14 +140,14 @@ namespace ListaEnlazada
             else
             {
                 Nodo anterior = _inicio;
-                for (int i = 0; i < posicion -1; i++)
+                for (int i = 0; i < posicion - 1; i++)
                 {
                     anterior = anterior.Siguiente;
                 }
                 Nodo borrar = anterior.Siguiente;
                 anterior.Siguiente = borrar.Siguiente;
 
-                if ( borrar == _fin)
+                if (borrar == _fin)
                 {
                     _fin = anterior;
                 }
@@ -113,6 +155,106 @@ namespace ListaEnlazada
 
             _cantidad--;
         }
+
+
+        //Método eliminar valor
+        public bool EliminarValor(int valor)
+        {
+            Nodo anterior = null;
+            Nodo actual = _inicio;
+
+            while (actual != null && actual.Dato != valor)
+            {
+                anterior = actual;
+                actual = actual.Siguiente;
+            }
+            if (actual == null)
+            {
+                return false;
+            }
+            if (anterior == null)
+            {
+                _inicio = actual.Siguiente;
+                    if (_inicio == null)
+                {
+                    _fin = null;
+                }
+            }
+            else
+            {
+                anterior.Siguiente = actual.Siguiente;
+                if (actual == _fin)
+                {
+                    _fin = anterior;
+                }
+            }
+            _cantidad--;
+            return true;
+        }
+
+        // Método es par
+        public bool EsPar(int n)
+        {
+            if (n % 2 == 0)
+            {
+                return true;
+            }
+            return false;
+        }
+
+        // Método obtener pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            var listaPares = new MiListaEnlazada();
+            for (Nodo actual = _inicio; actual !=null; actual = actual.Siguiente)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+            }
+
+            return listaPares;
+           
+        }
+
+        //Método es primo
+        public bool EsPrimo(int n)
+        {
+            if (n < 2)
+            {
+                return false;
+            }
+
+            for (long i = 2; i * i <= n; i++)
+            {
+                if (n % i == 0)
+                {
+                    return false;
+
+                }
+            }
+            return true;
+        }
+
+        // Método obtener primos
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            var listaPrimos = new MiListaEnlazada();
+            for (Nodo actual = _inicio; actual != null; actual = actual.Siguiente)
+            {
+                if (actual.Dato == 1) { continue; }
+                if (EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+            }
+
+            return listaPrimos;
+
+        }
+
+
 
 
         //Método ToString 
