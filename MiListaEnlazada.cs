@@ -255,6 +255,67 @@ namespace ListaEnlazada
         }
 
 
+        //Busqueda secuencial
+        public int BusquedaSecuencial (int valor)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor) 
+                {
+                    return posicion;
+                }
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        //Busqueda secuencial mejorada
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            comparaciones = 0;
+
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        // Metodo BuscarTodos
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+
+            Nodo actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Agregar(posicion);
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            return posiciones;
+        }
+
+
+
 
 
         //Método ToString 
